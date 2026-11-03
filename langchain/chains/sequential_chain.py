@@ -11,11 +11,11 @@ load_dotenv()
 model = ChatGroq(model="openai/gpt-oss-20b")
 
 prompt1 = PromptTemplate(
-    template='Generate 2 reports about but it should be in one line  and also with headng india and when this end write thank you  {topic}',
+    template='Generate 2 reports about but it should be in one line {topic}',
     input_variables=['topic']
 )
 prompt2 = PromptTemplate(
-    template='Generate a 5 pointer summary from the following text in next line but start with a heading for japan  and in the end write arigato\n {text}',
+    template='Generate a 5 pointer summary from \n {text}',
     input_variables=['tropic']
 )
 
@@ -23,6 +23,9 @@ parser = StrOutputParser()
 
 chain = prompt1 | model | parser | prompt2 | model | parser
 
-result = chain.invoke({'topic': 'Unemployment in India'},{'tropic': ''})
+result = chain.invoke({'topic': 'football'},{'tropic': ''})
 
 print(result)
+
+
+chain.get_graph().print_ascii()
